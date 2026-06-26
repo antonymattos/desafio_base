@@ -1,0 +1,23 @@
+name: Testes Automatizados com Docker
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build da Imagem Docker
+        run: docker build -t painel-b3-testes .
+
+      - name: Rodar Testes no Container
+        run: |
+          docker run --rm -v ${{ github.workspace }}/evidencias:/app/evidencias painel-b3-testes
+
+      - name: Upload das Evidencias
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-resultados
+          path: evidencias/
