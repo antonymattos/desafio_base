@@ -3,7 +3,7 @@ import pytest
 from pytest_bdd import given, when, then, scenarios, parsers
 from playwright.sync_api import expect
 
--
+
 base_path = os.path.dirname(os.path.abspath(__file__))
 scenarios(os.path.join(base_path, "painel_b3.feature"))
 
